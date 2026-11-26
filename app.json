@@ -22,6 +22,18 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "d2e4e438-a062-47c4-8592-8778d1130b1e"
+      }
+    },
+    "owner": "nills85",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/d2e4e438-a062-47c4-8592-8778d1130b1e"
     }
   }
 }
