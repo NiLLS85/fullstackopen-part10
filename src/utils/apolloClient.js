@@ -1,12 +1,9 @@
-import { ApolloClient, InMemoryCache, createHttpLink } from '@apollo/client';
-import { setContext } from '@apollo/client/link/context';
-import Constants from 'expo-constants';
+import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client';
+import { SetContextLink } from '@apollo/client/link/context';
 import { relayStylePagination } from '@apollo/client/utilities';
 
-const { apolloUri } = Constants.expoConfig.extra;
-
-const httpLink = createHttpLink({
-  uri: apolloUri,
+const httpLink = new HttpLink({
+  uri: process.env.EXPO_PUBLIC_APOLLO_URI,
 });
 
 // Las listas paginadas se juntan en la caché al pedir más páginas
@@ -30,7 +27,8 @@ const cache = new InMemoryCache({
 });
 
 const createApolloClient = (authStorage) => {
-  const authLink = setContext(async (_, { headers }) => {
+  // Añade el token guardado a la cabecera Authorization de cada petición
+  const authLink = new SetContextLink(async ({ headers }) => {
     try {
       const accessToken = await authStorage.getAccessToken();
 
