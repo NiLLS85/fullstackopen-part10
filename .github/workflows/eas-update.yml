@@ -1,0 +1,56 @@
+name: Publicar en Expo (EAS Update)
+
+# Se lanza a mano desde la pestaña Actions. Necesita el secreto EXPO_TOKEN
+# (un token de acceso de la cuenta de Expo, guardado en Settings > Secrets and variables > Actions).
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: 'Mensaje de la actualización'
+        required: true
+        default: 'Versión final de la parte 10'
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - name: Comprobar que existe el token
+        run: |
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "Falta el secreto EXPO_TOKEN en el repositorio"
+            exit 1
+          fi
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Cuenta de Expo
+        run: npx eas-cli@latest whoami
+      - name: Vincular el proyecto con EAS (solo la primera vez)
+        run: |
+          if ! grep -q '"projectId"' app.json; then
+            npx eas-cli@latest init --non-interactive --force
+            npx eas-cli@latest update:configure --platform all --non-interactive
+            git config user.name NiLLS85
+            git config user.email 200040936+NiLLS85@users.noreply.github.com
+            git add app.json package.json package-lock.json
+            git commit -m "Configuración de EAS Update"
+            git push
+          fi
+      - name: Dirección de la API del curso para la versión publicada
+        run: >
+          npx eas-cli@latest env:create --name EXPO_PUBLIC_APOLLO_URI
+          --value https://rate-repository-api-2.ext.ocp-prod-0.k8s.it.helsinki.fi/
+          --environment preview --visibility plaintext --non-interactive --force
+      - name: Publicar la actualización
+        run: >
+          npx eas-cli@latest update --branch main --environment preview
+          --message "${{ inputs.message }}" --non-interactive
