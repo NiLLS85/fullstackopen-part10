@@ -4,6 +4,16 @@ Ejercicios de la parte 10 (React Native) del curso [Full Stack Open](https://ful
 
 Es la aplicación **Rate Repository**: una app móvil hecha con React Native y Expo para ver y valorar repositorios de GitHub. Los datos vienen del servidor GraphQL del curso, [rate-repository-api](https://github.com/fullstack-hy2020/rate-repository-api).
 
+## Probar la app con Expo Go
+
+La última versión está publicada con EAS Update. Se abre escaneando este código QR con la app Expo Go (usa la API del curso en `rate-repository-api-2.ext.ocp-prod-0.k8s.it.helsinki.fi`):
+
+![Código QR de la app en Expo](qr-expo.png)
+
+Enlace directo: `exp://u.expo.dev/d2e4e438-a062-47c4-8592-8778d1130b1e/group/3b219e9d-a732-49b7-9018-06e1135cd526`
+
+La publicación se hace con el workflow [`eas-update.yml`](.github/workflows/eas-update.yml), que se lanza a mano desde la pestaña Actions y usa el secreto `EXPO_TOKEN` del repositorio.
+
 ## Qué hace
 
 - Lista de repositorios valorados con estrellas, forks, número de reseñas y nota media. Se puede ordenar (más recientes, mejor y peor valorados) y filtrar por nombre mientras se escribe (con *debounce* de 500 ms).
@@ -22,7 +32,7 @@ La numeración es la del curso en MOOC.fi.
 | 2 | 1 y 2 | Proyecto con Expo y ESLint |
 | 3 | 3 a 10 | Lista de repositorios, barra superior, rutas, formulario de acceso y fuente según plataforma |
 | 4 | 11 a 16 | Apollo Client, variables de entorno, login con token guardado y cierre de sesión |
-| 5 | 17 a 28 | Pruebas, vista de un repositorio, reseñas, registro, orden, filtro, mis reseñas, *scroll* infinito (opcional) y publicación con EAS Update |
+| 5 | 17 a 29 | Pruebas, vista de un repositorio, reseñas, registro, orden, filtro, mis reseñas, *scroll* infinito (opcional) y publicación con EAS Update |
 
 ## Cómo arrancarlo
 
