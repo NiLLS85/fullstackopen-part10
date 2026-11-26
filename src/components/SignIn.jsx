@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-native';
 
 import FormikTextInput from './FormikTextInput';
 import Button from './Button';
+import Text from './Text';
 import theme from '../theme';
 import useSignIn from '../hooks/useSignIn';
 
@@ -12,6 +13,9 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: theme.colors.itemBackground,
     padding: 15,
+  },
+  error: {
+    marginBottom: 12,
   },
 });
 
@@ -25,7 +29,8 @@ const validationSchema = yup.object().shape({
   password: yup.string().required('Password is required'),
 });
 
-const SignInForm = ({ onSubmit }) => {
+// Parte sin Apollo ni almacenamiento, para poder probarla
+export const SignInContainer = ({ onSubmit, errorMessage }) => {
   const formik = useFormik({
     initialValues,
     validationSchema,
@@ -34,6 +39,11 @@ const SignInForm = ({ onSubmit }) => {
 
   return (
     <View style={styles.container}>
+      {errorMessage ? (
+        <Text color="error" style={styles.error}>
+          {errorMessage}
+        </Text>
+      ) : null}
       <FormikTextInput
         formik={formik}
         name="username"
@@ -52,7 +62,7 @@ const SignInForm = ({ onSubmit }) => {
 };
 
 const SignIn = () => {
-  const [signIn] = useSignIn();
+  const [signIn, { error }] = useSignIn();
   const navigate = useNavigate();
 
   const onSubmit = async (values) => {
@@ -62,11 +72,11 @@ const SignIn = () => {
       await signIn({ username, password });
       navigate('/');
     } catch (e) {
-      console.log(e);
+      console.log(e.message);
     }
   };
 
-  return <SignInForm onSubmit={onSubmit} />;
+  return <SignInContainer onSubmit={onSubmit} errorMessage={error?.message} />;
 };
 
 export default SignIn;

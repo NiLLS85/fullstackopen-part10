@@ -1,10 +1,10 @@
 import { View, StyleSheet, ScrollView } from 'react-native';
 import Constants from 'expo-constants';
-import { useQuery } from '@apollo/client/react';
+import { useNavigate } from 'react-router-native';
 
 import AppBarTab from './AppBarTab';
 import theme from '../theme';
-import { ME } from '../graphql/queries';
+import useCurrentUser from '../hooks/useCurrentUser';
 import useSignOut from '../hooks/useSignOut';
 
 const styles = StyleSheet.create({
@@ -18,18 +18,30 @@ const styles = StyleSheet.create({
 });
 
 const AppBar = () => {
-  const { data } = useQuery(ME);
+  const { currentUser } = useCurrentUser();
   const signOut = useSignOut();
-  const signedIn = Boolean(data?.me);
+  const navigate = useNavigate();
+
+  const handleSignOut = async () => {
+    await signOut();
+    navigate('/');
+  };
 
   return (
     <View style={styles.container}>
       <ScrollView horizontal contentContainerStyle={styles.scrollView}>
         <AppBarTab to="/">Repositories</AppBarTab>
-        {signedIn ? (
-          <AppBarTab onPress={signOut}>Sign out</AppBarTab>
+        {currentUser ? (
+          <>
+            <AppBarTab to="/create-review">Create a review</AppBarTab>
+            <AppBarTab to="/my-reviews">My reviews</AppBarTab>
+            <AppBarTab onPress={handleSignOut}>Sign out</AppBarTab>
+          </>
         ) : (
-          <AppBarTab to="/signin">Sign in</AppBarTab>
+          <>
+            <AppBarTab to="/signin">Sign in</AppBarTab>
+            <AppBarTab to="/signup">Sign up</AppBarTab>
+          </>
         )}
       </ScrollView>
     </View>

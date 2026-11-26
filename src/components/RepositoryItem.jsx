@@ -1,6 +1,8 @@
 import { View, Image, StyleSheet } from 'react-native';
+import * as Linking from 'expo-linking';
 
 import Text from './Text';
+import Button from './Button';
 import theme from '../theme';
 import formatCount from '../utils/formatCount';
 
@@ -41,6 +43,9 @@ const styles = StyleSheet.create({
   stat: {
     alignItems: 'center',
   },
+  githubButton: {
+    marginTop: 15,
+  },
 });
 
 const Stat = ({ label, value }) => (
@@ -50,7 +55,7 @@ const Stat = ({ label, value }) => (
   </View>
 );
 
-const RepositoryItem = ({ repository }) => {
+const RepositoryItem = ({ repository, showGitHubButton = false }) => {
   const {
     fullName,
     description,
@@ -60,6 +65,7 @@ const RepositoryItem = ({ repository }) => {
     ratingAverage,
     reviewCount,
     ownerAvatarUrl,
+    url,
   } = repository;
 
   return (
@@ -86,6 +92,11 @@ const RepositoryItem = ({ repository }) => {
         <Stat label="Reviews" value={reviewCount} />
         <Stat label="Rating" value={ratingAverage} />
       </View>
+      {showGitHubButton && url ? (
+        <Button style={styles.githubButton} onPress={() => Linking.openURL(url)}>
+          Open in GitHub
+        </Button>
+      ) : null}
     </View>
   );
 };
